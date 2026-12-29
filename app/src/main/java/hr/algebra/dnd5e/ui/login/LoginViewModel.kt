@@ -1,6 +1,7 @@
 package hr.algebra.dnd5e.ui.login
 
 
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -28,12 +29,10 @@ class LoginViewModel(private val authRepository: AuthRepository) : ViewModel() {
     var uiState by mutableStateOf(LoginUiState())
         private set
 
+    val passwordState = TextFieldState()
+
     fun onEmailChange(value: String) {
         uiState= uiState.copy(email = value, error=null)
-    }
-
-    fun onPasswordChange(value: String) {
-        uiState= uiState.copy(password = value, error=null)
     }
 
     fun onUsernameChange(value: String) {
@@ -52,7 +51,7 @@ class LoginViewModel(private val authRepository: AuthRepository) : ViewModel() {
                 if(uiState.isRegister){
                     authRepository.register(uiState.email, uiState.password, uiState.username)
                 }else{
-                    authRepository.login(uiState.email, uiState.password)
+                    authRepository.login(uiState.email, passwordState.text.toString())
                 }
                 }catch (e: Exception){
                     uiState= uiState.copy(error=e.toUserMessage())

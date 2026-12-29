@@ -12,13 +12,13 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 
@@ -63,12 +63,9 @@ fun LoginScreen(viewModel: LoginViewModel = viewModel(factory = LoginViewModel.F
     Spacer(Modifier.height(12.dp))
 
 
-    OutlinedTextField(
-        value = state.password,
-        onValueChange=viewModel::onPasswordChange,
+    OutlinedSecureTextField(
+        state = viewModel.passwordState,
         label = { Text("Password") },
-        singleLine = true,
-        visualTransformation = PasswordVisualTransformation(),
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
         modifier = Modifier.fillMaxWidth()
     )
