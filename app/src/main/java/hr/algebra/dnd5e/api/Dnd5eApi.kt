@@ -3,7 +3,7 @@ package hr.algebra.dnd5e.api
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
-import java.sql.Ref
+import retrofit2.http.Query
 
 interface Dnd5eApi {
     @POST("/api/auth/login")
@@ -21,6 +21,9 @@ interface Dnd5eApi {
     @GET("/api/account")
     suspend fun account(): AccountResponse
 
+
+    @GET("/api/content")
+    suspend fun getContent(@Query("type") type: String): List<ApiContent>
 
 
 }

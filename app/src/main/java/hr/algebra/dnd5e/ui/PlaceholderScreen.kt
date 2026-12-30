@@ -1,40 +1,18 @@
 package hr.algebra.dnd5e.ui
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import hr.algebra.dnd5e.ui.components.DndTopBar
+import hr.algebra.dnd5e.ui.components.EmptyState
 
 
 @Composable
 fun PlaceholderScreen(title: String, onBack: () -> Unit) {
     Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text(title) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
-                    }
-                }
-            )
-        }
-    )
-    { padding ->
-        Box(
-            modifier = Modifier.fillMaxSize().padding(padding),
-            contentAlignment = Alignment.Center
-        ) {
-            Text("$title - coming soon")
-        }
+        topBar = {DndTopBar(title = title, onBack = onBack)},
+        ){ padding ->
+        EmptyState("$title - coming soon", Modifier.padding(padding))
     }
 }

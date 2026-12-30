@@ -1,12 +1,13 @@
 package hr.algebra.dnd5e.ui.navigation
 
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import hr.algebra.dnd5e.ui.PlaceholderScreen
+import hr.algebra.dnd5e.ui.characters.CharactersScreen
 import hr.algebra.dnd5e.ui.home.HomeScreen
+import hr.algebra.dnd5e.ui.library.LibraryScreen
 
 
 @Composable
@@ -21,13 +22,13 @@ fun AppNavHost(onLogout: () -> Unit) {
             )
         }
         composable(AppRoute.CHARACTERS) {
-            PlaceholderScreen("Characters", onBack = { navController.popBackStack() })
+            CharactersScreen(onBack = { navController.popBackStack() }, onOpen = {})
         }
         composable(AppRoute.CAMPAIGNS) {
             PlaceholderScreen("Campaigns", onBack = { navController.popBackStack() })
         }
         composable(AppRoute.LIBRARY) {
-            PlaceholderScreen("Library", onBack = { navController.popBackStack() })
+            LibraryScreen(onBack = {navController.popBackStack()})
         }
         composable(AppRoute.SETTINGS) {
             PlaceholderScreen("Settings", onBack = { navController.popBackStack() })

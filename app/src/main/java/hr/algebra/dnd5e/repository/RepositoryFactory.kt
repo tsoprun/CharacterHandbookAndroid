@@ -12,4 +12,8 @@ class RepositoryFactory(context: Context) {
 
     val authRepository = AuthRepository(api, tokenStore)
 
+    val characterRepository = CharacterRepository(database.characterDao())
+
+    val contentRepository = ContentRepository.ContentRepository(api, database.contentDao())
+
 }
