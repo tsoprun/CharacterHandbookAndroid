@@ -75,4 +75,10 @@ dependencies {
     implementation(libs.androidx.work.runtime.ktx)
     implementation(libs.androidx.datastore.preferences)
 
+
+    implementation(libs.androidx.material.icons.core)
+    implementation(platform("androidx.compose:compose-bom:2026.12.00"))
+    implementation("androidx.compose.material:material-icons-core")
+
+
 }
