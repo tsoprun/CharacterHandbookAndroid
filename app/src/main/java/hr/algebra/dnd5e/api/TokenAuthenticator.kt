@@ -1,6 +1,6 @@
 package hr.algebra.dnd5e.api
 
-import coil3.network.HttpException
+import retrofit2.HttpException
 import hr.algebra.dnd5e.framework.TokenStore
 import kotlinx.coroutines.runBlocking
 import okhttp3.Authenticator
@@ -17,7 +17,7 @@ class TokenAuthenticator(
         if(responseCount(response) >= 2) return null
 
         synchronized(this){
-            val sentToken=response.request.header("Authorization")?.removePrefix("Bearer")
+            val sentToken=response.request.header("Authorization")?.removePrefix("Bearer ")
             val currentToken = runBlocking{tokenStore.accessToken()}
 
             if(currentToken != null && currentToken !=sentToken){
